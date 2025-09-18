@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>Movie List</title>
+
+  <!-- Optional Bootstrap (keep if you want built-in styles) -->
+  <link rel="stylesheet"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+        integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"
+        crossorigin="anonymous" />
+
+  <style>
+    body {
+      background-color: #f0f4e3; /* match green-beige theme */
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    h2 {
+      text-align: center;
+      margin: 30px 0;
+      color: #2f2f2f;
+    }
+
+    table {
+      width: 90%;
+      margin: 0 auto 50px auto;
+      border-collapse: separate;
+      border-spacing: 0;
+      background-color: white;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    thead th {
+      background-color: #7aa36f;
+      color: white;
+      font-weight: 700;
+      padding: 14px 12px;
+      text-align: left;
+      font-size: 1rem;
+    }
+
+    tbody td {
+      padding: 14px 12px;
+      vertical-align: top;
+      color: #2f2f2f;
+    }
+
+    tbody a {
+      color: #3b4e39;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    tbody a:hover {
+      text-decoration: underline;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    td, th {
+      vertical-align: middle;
+      padding: 14px 12px;
+    }
+
+    td:last-child {
+      font-weight: bold;
+      color: #2f2f2f;
+    }
+    .btn-apply {
+      background-color: #7aa36f;     /* soft green */
+      color: white;
+      font-weight: bold;
+      padding: 8px 20px;
+      border: none;
+      border-radius: 6px;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn-apply:hover {
+      background-color: #6a9260;
+    }
+
+    .fabflix-title {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 2rem;
+      color: #4b7447; /* soft forest green */
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .fabflix-title:hover {
+      color: #2f4f2f; /* darker green on hover */
+      transform: scale(1.05);
+    }
+
+    .cart-button {
+      padding: 6px 12px;
+      background-color: #7aa36f;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9em;
+      transition: background-color 0.3s ease;
+    }
+
+    .cart-button:hover {
+      background-color: #6a9260;
+    }
+
+    .btn-checkout {
+      background-color: #4d7c47; /* a deeper green to stand out */
+      color: white;
+      font-weight: bold;
+      padding: 8px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1em;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .btn-checkout:hover {
+      background-color: #3b5f38;
+      transform: scale(1.05);
+    }
+
+     .btn-apply:disabled {
+       background-color: gray !important;
+       cursor: not-allowed;
+       opacity: 0.7;
+     }
+
+  </style>
+
+</head>
+<body>
+
+
+<div class="container">
+  <h2> <a href="index.html" class="fabflix-title">Fabflix</a> </h2>
+
+  <div style="width: 90%; margin: 0 auto 30px auto;" class="d-flex justify-content-between align-items-center flex-wrap">
+
+    <!-- Left-aligned navigation -->
+    <div class="d-flex align-items-center" style="gap: 10px;">
+      <button id="prevButton" class="btn btn-apply"> &lt;- Prev</button>
+      <button id="nextButton" class="btn btn-apply">Next -&gt; </button>
+      <button id="checkoutButton" class="btn btn-checkout" onclick="window.location.href='shopping-cart.html'">Checkout</button>
+    </div>
+
+    <!-- Right-aligned controls -->
+    <div class="d-flex align-items-center" style="gap: 10px;">
+      <label for="limitSelect" class="mb-0" style="white-space: nowrap;">Movies per page:</label>
+      <select id="limitSelect" class="form-control" style="width: auto; min-width: 80px;">
+        <option value="10">10</option>
+        <option value="25">25</option>
+        <option value="50">50</option>
+        <option value="100">100</option>
+      </select>
+
+      <label for="sortOptions" class="mb-0" style="white-space: nowrap;">Sort by:</label>
+      <select id="sortOptions" class="form-control" style="width: auto; display: inline-block;">
+        <option value="title-asc_rating-asc">Title ↑ then Rating ↑</option>
+        <option value="title-asc_rating-desc">Title ↑ then Rating ↓</option>
+        <option value="title-desc_rating-asc">Title ↓ then Rating ↑</option>
+        <option value="title-desc_rating-desc">Title ↓ then Rating ↓</option>
+        <option value="rating-asc_title-asc">Rating ↑ then Title ↑</option>
+        <option value="rating-asc_title-desc">Rating ↑ then Title ↓</option>
+        <option value="rating-desc_title-asc">Rating ↓ then Title ↑</option>
+        <option value="rating-desc_title-desc">Rating ↓ then Title ↓</option>
+      </select>
+
+      <button id="sortButton" class="btn btn-apply" onclick="applyFiltering()">Apply</button>
+    </div>
+
+  </div>
+
+
+  <table id="movie_list_table">
+    <thead>
+    <tr>
+      <th>Title</th>
+      <th>Year</th>
+      <th>Director</th>
+      <th>Genres</th>
+      <th>Stars</th>
+      <th>Rating</th>
+      <th>Cart</th>
+    </tr>
+    </thead>
+    <tbody id="movie_list_table_body">
+    <!-- Filled dynamically with JS -->
+    </tbody>
+  </table>
+</div>
+
+<!-- JavaScript -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script src="movie-list.js"></script>
+
+</body>
+</html>

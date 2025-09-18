@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Page</title>
+  <style>
+    body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4e3;
+    padding: 30px;
+  }
+
+  .payment-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  h1 {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  label {
+    font-weight: bold;
+    display: block;
+    margin-top: 20px;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+  }
+
+  input[type="text"],
+  input[type="date"] {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+    appearance: none; /* This makes the date picker look cleaner */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: white;
+  }
+
+  #cart-total-display {
+    margin-top: 24px;
+    font-size: 1.2em;
+    font-weight: bold;
+    text-align: right;
+  }
+
+  .button-container {
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .action-button {
+    flex: 1;
+    padding: 14px;
+    background-color: #7aa36f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+
+  .action-button:hover {
+    background-color: #6a9260;
+    transform: scale(1.03);
+  }
+
+  .error-message {
+    color: red;
+    margin-top: 10px;
+    text-align: center;
+  }
+  </style>
+</head>
+<body>
+
+<div class="payment-container">
+  <h1>Payment</h1>
+
+  <form id="payment-form">
+    <label>First Name:</label>
+    <input type="text" name="firstName" required>
+
+    <label>Last Name:</label>
+    <input type="text" name="lastName" required>
+
+    <label>Credit Card Number:</label>
+    <input type="text" name="ccId" required>
+
+    <label>Expiration Date (YYYY-MM-DD):</label>
+    <input type="date" name="expiration" placeholder="YYYY-MM-DD" required>
+
+    <div id="cart-total-display">Total</div>
+
+    <div class="button-container">
+      <button type="button" class="action-button" onclick="window.location.href='shopping-cart.html'">Back to Cart</button>
+      <button type="submit" class="action-button">Place Order</button>
+    </div>
+
+    <div class="error-message" id="error-message"></div>
+  </form>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script src="payment.js"></script>
+
+</body>
+</html>

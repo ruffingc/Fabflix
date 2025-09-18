@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shopping Cart</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            padding: 30px;
+            background-color: #f0f4e3;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2f2f2f;
+            margin-bottom: 24px;
+        }
+
+        .cart-wrapper {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: center;
+            border-bottom: 1px solid #e6e6e6;
+        }
+
+        th {
+            background-color: #7aa36f;
+            color: white;
+        }
+
+        .summary-footer {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .summary-total {
+            background-color: #f8f8f8;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #2f2f2f;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .summary-total span {
+            color: #1f1f1f;
+        }
+
+        .action-button {
+            padding: 12px 24px;
+            background-color: #7aa36f;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1em;
+            cursor: pointer;
+        }
+
+        .action-button:hover {
+            background-color: #6a9260;
+        }
+    </style>
+</head>
+<body>
+<h1>My Shopping Cart</h1>
+
+<div class="cart-wrapper">
+    <table id="cart-table">
+        <thead>
+        <tr>
+            <th>Movie Title</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Subtotal</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody id="cart-body">
+        <!-- JS will insert rows here -->
+        </tbody>
+    </table>
+
+    <div class="summary-footer">
+        <button onclick="window.location.href='index.html'" class="action-button">Back to Shop</button>
+        <div class="summary-total">
+            Total: <span id="cart-total">$0.00</span>
+        </div>
+        <button id="checkout-button" class="action-button">Proceed to payment</button>
+    </div>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script src="shopping-cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Single Movie Page</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4e3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            font-size: 2em;
+            margin-bottom: 30px;
+            color: #2f2f2f;
+        }
+
+        table {
+            width: 90vw;
+            max-width: none;
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+
+        thead {
+            background-color: #7aa36f;
+            color: white;
+        }
+
+        th, td {
+            font-weight: 700;
+            padding: 14px 12px;
+            text-align: left;
+            font-size: 1em;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tbody tr:nth-child(odd) {
+            background-color: #ffffff;
+        }
+
+        a.btn-home {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #7aa36f;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        a.btn-home:hover {
+            background-color: #6a9260;
+        }
+
+        .cart-button {
+            padding: 6px 12px;
+            background-color: #7aa36f;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.3s ease;
+        }
+
+        .cart-button:hover {
+            background-color: #6a9260;
+        }
+
+        .btn-apply {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #7aa36f;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            border: none;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-apply:hover {
+            background-color: #6a9260;
+        }
+
+        .table-top-buttons {
+            width: 100%;
+            max-width: 800px; /* Match the table's max-width */
+            display: flex;
+            justify-content: space-between; /* Push buttons to opposite ends inside table width */
+            margin-bottom: 20px; /* Add some space before the table */
+        }
+
+
+
+    </style>
+</head>
+<body>
+
+<h1 id="movie_title"></h1>
+
+<div style="width: 90vw; max-width: none; display: flex; justify-content: space-between; margin-bottom: 20px;">
+    <button id="backToListBtn" class="btn-apply">Back to Movie List</button>
+    <button id="checkoutBtn" class="btn-apply" onclick="window.location.href='shopping-cart.html'">Checkout</button>
+</div>
+
+
+<table id="single_movie_table">
+    <thead>
+    <tr>
+        <th>Movie Title</th>
+        <th>Year</th>
+        <th>Director</th>
+        <th>Genre(s)</th>
+        <th>Stars</th>
+        <th>Rating</th>
+        <th>Cart</th>
+    </tr>
+    </thead>
+    <tbody id="single_movie_table_body"></tbody>
+</table>
+
+<a href="index.html" class="btn-home">Return Home</a>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script src="single-movie.js"></script>
+</body>
+</html>

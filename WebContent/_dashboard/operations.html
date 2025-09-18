@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fabflix Operations</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Bootstrap 4 -->
+  <link rel="stylesheet"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+        integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"
+        crossorigin="anonymous"/>
+
+  <style>
+    body {
+      background-color: #f0f4e3;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      padding: 30px;
+    }
+
+    h1, h2 {
+      color: #2f2f2f;
+      margin-top: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-top: 40px;
+      margin-bottom: 15px;
+    }
+
+    form {
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+      width: 100%;
+      max-width: 800px;
+    }
+
+    form input[type="text"],
+    form input[type="number"] {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+
+    form input[type="submit"] {
+      background-color: #7aa36f;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    form input[type="submit"]:hover {
+      background-color: #6a9260;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 20px;
+      border-collapse: collapse;
+      background-color: white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 14px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #7aa36f;
+      color: white;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    .section-container {
+      max-width: 900px;
+      margin: auto;
+    }
+  </style>
+</head>
+
+<body>
+<div class="section-container">
+  <h1>Fabflix Operations Dashboard</h1>
+
+  <h2>Database Metadata</h2>
+  <div id="metadata"></div>
+
+  <h2>Add Star</h2>
+  <form id="star_form" method="POST">
+    <label>Star Name:</label>
+    <input type="text" name="starName" placeholder="Enter Star's Name" required />
+    <label>Star Birth Year:</label>
+    <input type="number" name="birthYear" placeholder="Enter Birth Year" />
+    <input type="submit" value="Add Star" />
+  </form>
+
+  <h2>Add Movie</h2>
+  <form id="movie_form" method="POST">
+    <label>Title:</label>
+    <input type="text" name="title" placeholder="Enter Title" required />
+    <label>Year:</label>
+    <input type="number" name="year" placeholder="Enter Year" required />
+    <label>Director:</label>
+    <input type="text" name="director" placeholder="Enter Director" required />
+    <label>Star:</label>
+    <input type="text" name="star" placeholder="Enter Star" required />
+    <label>Genre:</label>
+    <input type="text" name="genre" placeholder="Enter Genre" required />
+    <input type="submit" value="Add Movie" />
+  </form>
+</div>
+
+<!-- Scripts -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script src="operations.js"></script>
+</body>
+</html>
