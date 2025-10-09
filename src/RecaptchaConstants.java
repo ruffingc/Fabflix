@@ -1,5 +1,5 @@
 
 public class RecaptchaConstants {
-    public static final String SECRET_KEY ="6Ld-qCgrAAAAABdn_9PnN56BTgawnTuzIDHhWaEZ";
+    public static final String SECRET_KEY ="6LcWbuQrAAAAAIrI40zEAQbbi-NT2ZLpwbbMnE-J";
 
 }
